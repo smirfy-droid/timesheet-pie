@@ -1,0 +1,109 @@
+
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#2563eb">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+
+    <title>Timesheet Pie</title>
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="manifest" href="manifest.json">
+    <script src="app.js" defer></script>
+    <link rel="apple-touch-icon" href="icons/icon-180.png">
+    <link rel="icon" type="image/png" href="icons/icon-192.png">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="Timesheet Pie">
+</head>
+<body>
+
+    <header>
+        <h1>🥧 Timesheet Pie</h1>
+        <p id="current-date"></p>
+    </header>
+
+    <main>
+
+        <section id="home" class="screen active">
+
+            <h2>Dashboard</h2>
+
+            <article class="report-card">
+                <h3>Woolworths</h3>
+                <p>Weekly paid hours</p>
+                <div class="hours" id="woolworths-hours">0h 00m</div>
+                <p id="woolworths-period"></p>
+            <div id="woolworths-dashboard-status"></div>
+</article>
+
+            <article class="report-card">
+                <h3>Centrelink</h3>
+                <p id="centrelink-period"></p>
+
+                <p id="centrelink-week1-label">Week 1</p>
+                <div class="hours" id="centrelink-week1">0h 00m</div>
+
+                <p id="centrelink-week2-label">Week 2</p>
+                <div class="hours" id="centrelink-week2">0h 00m</div>
+
+                <p>Fortnightly total</p>
+                <div class="hours" id="centrelink-total">0h 00m</div>
+            <div id="centrelink-dashboard-status"></div>
+</article>
+
+            <article class="report-card">
+                <h3>APM</h3>
+                <p>Weekly reporting hours</p>
+                <div class="hours" id="apm-hours">0h 00m</div>
+                <p id="apm-period"></p>
+                <p id="apm-breakdown"></p>
+            <div id="apm-dashboard-status"></div>
+</article>
+<div id="outstanding-reports"></div>
+
+
+            <button class="primary-button" data-screen="timesheet">
+                + Add shift
+            </button>
+
+        </section>
+
+        <section id="timesheet" class="screen" hidden>
+            <h2>Timesheet</h2>
+            <div id="shift-form"></div>
+            <div id="shift-list"></div>
+        </section>
+
+        <section id="reports" class="screen" hidden>
+            <h2>Reports</h2>
+            <div id="report-content"></div>
+        </section>
+
+        <section id="settings" class="screen" hidden>
+            <h2>Settings</h2>
+            <div id="settings-content"></div>
+        </section>
+
+    </main>
+
+    <nav class="bottom-nav" aria-label="Main navigation">
+        <button data-screen="home" class="selected">
+            🏠 Home
+        </button>
+        <button data-screen="timesheet">
+            🕒 Timesheet
+        </button>
+        <button data-screen="reports">
+            📊 Reports
+        </button>
+        <button data-screen="settings">
+            ⚙️ Settings
+        </button>
+    </nav>
+
+</body>
+</html>
+

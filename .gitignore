@@ -1,0 +1,19 @@
+# Personal data and backups
+*.json
+!manifest.json
+
+# Development safety copies
+*.bak
+*.backup
+*.before-*
+*.old
+*~
+
+# Temporary files
+*.tmp
+*.swp
+__pycache__/
+
+# Operating system files
+.DS_Store
+Thumbs.db

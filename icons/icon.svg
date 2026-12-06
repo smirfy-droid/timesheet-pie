@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     viewBox="0 0 512 512">
+
+    <rect width="512" height="512" fill="#172554"/>
+
+    <ellipse cx="256" cy="290" rx="190" ry="145"
+             fill="#92400e"/>
+
+    <circle cx="256" cy="246" r="184"
+            fill="#d97706"/>
+
+    <circle cx="256" cy="246" r="160"
+            fill="#fbbf24"
+            stroke="#f59e0b" stroke-width="12"/>
+
+    <g stroke="#92400e" stroke-width="12"
+       stroke-linecap="round">
+
+        <path id="crust" d="M256 72 V91"/>
+
+        <use href="#crust" transform="rotate(22.5 256 246)"/>
+        <use href="#crust" transform="rotate(45 256 246)"/>
+        <use href="#crust" transform="rotate(67.5 256 246)"/>
+        <use href="#crust" transform="rotate(90 256 246)"/>
+        <use href="#crust" transform="rotate(112.5 256 246)"/>
+        <use href="#crust" transform="rotate(135 256 246)"/>
+        <use href="#crust" transform="rotate(157.5 256 246)"/>
+        <use href="#crust" transform="rotate(180 256 246)"/>
+        <use href="#crust" transform="rotate(202.5 256 246)"/>
+        <use href="#crust" transform="rotate(225 256 246)"/>
+        <use href="#crust" transform="rotate(247.5 256 246)"/>
+        <use href="#crust" transform="rotate(270 256 246)"/>
+        <use href="#crust" transform="rotate(292.5 256 246)"/>
+        <use href="#crust" transform="rotate(315 256 246)"/>
+        <use href="#crust" transform="rotate(337.5 256 246)"/>
+    </g>
+
+    <circle cx="256" cy="246" r="116"
+            fill="#ffedd5"
+            stroke="#92400e" stroke-width="9"/>
+
+    <g stroke="#172554" stroke-width="8"
+       stroke-linecap="round">
+
+        <path id="tick" d="M256 145 V158"/>
+
+        <use href="#tick" transform="rotate(30 256 246)"/>
+        <use href="#tick" transform="rotate(60 256 246)"/>
+        <use href="#tick" transform="rotate(90 256 246)"/>
+        <use href="#tick" transform="rotate(120 256 246)"/>
+        <use href="#tick" transform="rotate(150 256 246)"/>
+        <use href="#tick" transform="rotate(180 256 246)"/>
+        <use href="#tick" transform="rotate(210 256 246)"/>
+        <use href="#tick" transform="rotate(240 256 246)"/>
+        <use href="#tick" transform="rotate(270 256 246)"/>
+        <use href="#tick" transform="rotate(300 256 246)"/>
+        <use href="#tick" transform="rotate(330 256 246)"/>
+    </g>
+
+    <path d="M256 174 L256 246 L316 278"
+          fill="none"
+          stroke="#172554"
+          stroke-width="17"
+          stroke-linecap="round"
+          stroke-linejoin="round"/>
+
+    <circle cx="256" cy="246" r="13"
+            fill="#172554"/>
+
+</svg>
