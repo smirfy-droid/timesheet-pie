@@ -415,3 +415,13 @@ hr {
     }
 }
 
+
+/* iOS date and time input alignment fix */
+input[type="date"],
+input[type="time"] {
+    display: block;
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+}
