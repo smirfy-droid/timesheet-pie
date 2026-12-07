@@ -450,3 +450,95 @@ input[type="time"] {
 #shift-form input::-webkit-datetime-edit {
     padding: 0;
 }
+
+/* ========================================
+   Calendar
+   ======================================== */
+
+.calendar-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.calendar-toolbar h3 {
+    margin: 0;
+    text-align: center;
+}
+
+.calendar-toolbar button {
+    width: 44px;
+    height: 44px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--background);
+    color: var(--primary);
+    font-size: 26px;
+}
+
+.calendar-today-button {
+    display: block;
+    margin: 12px auto 16px;
+    padding: 8px 20px;
+    min-height: 36px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--background);
+    color: var(--primary);
+    font-size: 14px;
+}
+
+.calendar-grid {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 4px;
+}
+
+.calendar-weekday {
+    text-align: center;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--muted);
+    padding: 8px 0;
+}
+
+.calendar-day {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    min-width: 0;
+    min-height: 48px;
+    padding: 4px 0;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    background: transparent;
+    color: var(--text);
+    font-size: 15px;
+}
+
+.calendar-day.outside-month {
+    color: var(--muted);
+    opacity: 0.55;
+}
+
+.calendar-day.calendar-today {
+    color: var(--primary);
+    font-weight: 700;
+}
+
+.calendar-day.calendar-selected {
+    border-color: var(--primary);
+    background: var(--background);
+    opacity: 1;
+}
+
+.calendar-marker {
+    display: block;
+    width: 18px;
+    height: 5px;
+    border-radius: 5px;
+    background: transparent;
+}

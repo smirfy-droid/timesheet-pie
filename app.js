@@ -14,6 +14,10 @@ function updateCurrentDate() {
 }
 
 function showScreen(screenId) {
+    if (screenId === "calendar") {
+        renderCalendar();
+    }
+
     if (screenId === "settings") {
         renderSettings();
     }
@@ -1738,4 +1742,153 @@ if ("serviceWorker" in navigator) {
                 );
             });
     });
+}
+
+// ========================================
+// Calendar
+// ========================================
+
+let calendarSelectedDate = perthDate();
+let calendarMonth = calendarSelectedDate.slice(0, 7);
+
+function moveCalendarMonth(amount) {
+    const date = new Date(calendarMonth + "-01T12:00:00Z");
+
+    date.setUTCMonth(date.getUTCMonth() + amount);
+
+    calendarMonth = date.toISOString().slice(0, 7);
+
+    renderCalendar();
+}
+
+function calendarToday() {
+    calendarSelectedDate = perthDate();
+    calendarMonth = calendarSelectedDate.slice(0, 7);
+
+    renderCalendar();
+}
+
+function selectCalendarDate(date) {
+    calendarSelectedDate = date;
+    calendarMonth = date.slice(0, 7);
+
+    renderCalendar();
+}
+
+function renderCalendar() {
+    const container =
+        document.getElementById("calendar-content");
+
+    const today = perthDate();
+    const first = calendarMonth + "-01";
+    const firstDate = new Date(first + "T12:00:00Z");
+
+    const monthTitle = firstDate.toLocaleDateString(
+        "en-AU",
+        {
+            month: "long",
+            year: "numeric",
+            timeZone: "UTC"
+        }
+    );
+
+    const offset = (firstDate.getUTCDay() + 6) % 7;
+    const gridStart = addDays(first, -offset);
+
+    const daysInMonth = new Date(Date.UTC(
+        firstDate.getUTCFullYear(),
+        firstDate.getUTCMonth() + 1,
+        0
+    )).getUTCDate();
+
+    const cellCount =
+        Math.ceil((offset + daysInMonth) / 7) * 7;
+
+    let cells = "";
+
+    for (let i = 0; i < cellCount; i++) {
+        const date = addDays(gridStart, i);
+        const day = Number(date.slice(8, 10));
+
+        const classes = ["calendar-day"];
+
+        if (date.slice(0, 7) !== calendarMonth) {
+            classes.push("outside-month");
+        }
+
+        if (date === today) {
+            classes.push("calendar-today");
+        }
+
+        if (date === calendarSelectedDate) {
+            classes.push("calendar-selected");
+        }
+
+        cells += `
+            <button class="${classes.join(" ")}"
+                    data-calendar-date="${date}"
+                    aria-label="${reportFullDate(date)}"
+                    aria-pressed="${date === calendarSelectedDate}">
+                <span>${day}</span>
+                <span class="calendar-marker"></span>
+            </button>
+        `;
+    }
+
+    container.innerHTML = `
+        <article class="report-card">
+
+            <div class="calendar-toolbar">
+                <button id="calendar-prev"
+                        aria-label="Previous month">‹</button>
+
+                <h3>${monthTitle}</h3>
+
+                <button id="calendar-next"
+                        aria-label="Next month">›</button>
+            </div>
+
+            <button class="calendar-today-button"
+                    id="calendar-go-today">
+                Today
+            </button>
+
+            <div class="calendar-grid">
+                ${["Mon", "Tue", "Wed", "Thu",
+                   "Fri", "Sat", "Sun"].map(day => `
+                    <div class="calendar-weekday">
+                        ${day}
+                    </div>
+                `).join("")}
+
+                ${cells}
+            </div>
+
+        </article>
+
+        <article class="report-card">
+            <h3>Selected date</h3>
+            <p>${reportFullDate(calendarSelectedDate)}</p>
+        </article>
+    `;
+
+    document.getElementById("calendar-prev")
+        .addEventListener("click", () =>
+            moveCalendarMonth(-1));
+
+    document.getElementById("calendar-next")
+        .addEventListener("click", () =>
+            moveCalendarMonth(1));
+
+    document.getElementById("calendar-go-today")
+        .addEventListener("click", calendarToday);
+
+    container.querySelectorAll("[data-calendar-date]")
+        .forEach(button => {
+            button.addEventListener("click", () =>
+                selectCalendarDate(
+                    button.dataset.calendarDate
+                )
+            );
+        });
 }
