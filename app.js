@@ -1895,10 +1895,8 @@ function renderCalendar() {
 
         </article>
 
-        <article class="report-card">
-            <h3>Selected date</h3>
-            <p>${reportFullDate(calendarSelectedDate)}</p>
-        </article>
+        ${renderCalendarDetails(shifts)}
+        ${renderCalendarWeek(shifts)}
     `;
 
     document.getElementById("calendar-prev")
@@ -1920,4 +1918,146 @@ function renderCalendar() {
                 )
             );
         });
+}
+
+// Calendar shift details
+
+function calendarStatusLabel(status) {
+    const labels = {
+        worked: "Worked",
+        rostered: "Rostered",
+        absent: "Absent"
+    };
+
+    return labels[status] || "No shift recorded";
+}
+
+function renderCalendarDetails(shifts) {
+    const date = calendarSelectedDate;
+    const shift = shifts.get(date);
+
+    return `
+        <article class="report-card">
+            <h3>${reportFullDate(date)}</h3>
+
+            ${shift ? `
+                <div class="calendar-detail-heading">
+                    <strong>
+                        ${shift.start} – ${shift.end}
+                    </strong>
+
+                    <span class="calendar-status status-${shift.status}">
+                        ${calendarStatusLabel(shift.status)}
+                    </span>
+                </div>
+
+                <p>${shift.meal
+                    ? shift.meal + " minute unpaid meal break"
+                    : "No unpaid meal break"}</p>
+
+                <div class="hours">
+                    ${formatHours(shift.paid)}
+                </div>
+
+                <p>Paid hours</p>
+            ` : `
+                <p>No shift recorded</p>
+            `}
+        </article>
+    `;
+}
+
+function renderCalendarWeek(shifts) {
+    const start = weekStart(calendarSelectedDate, 1);
+    const end = addDays(start, 6);
+
+    let rows = "";
+    let worked = 0;
+    let rostered = 0;
+
+    for (let i = 0; i < 7; i++) {
+        const date = addDays(start, i);
+        const shift = shifts.get(date);
+        const day = new Date(date + "T12:00:00Z");
+
+        const weekday = day.toLocaleDateString(
+            "en-AU",
+            { weekday: "short", timeZone: "UTC" }
+        );
+
+        if (shift?.status === "worked") {
+            worked += Number(shift.paid);
+        }
+
+        if (shift?.status === "rostered") {
+            rostered += Number(shift.paid);
+        }
+
+        rows += `
+            <button class="calendar-week-row
+                ${date === calendarSelectedDate
+                    ? "week-row-selected" : ""}"
+                data-calendar-date="${date}">
+
+                <span class="calendar-week-date">
+                    <small>${weekday}</small>
+                    <strong>${day.getUTCDate()}</strong>
+                </span>
+
+                <span class="calendar-week-shift">
+                    ${shift ? `
+                        <strong>
+                            ${shift.status === "absent"
+                                ? "Absent"
+                                : shift.start + " – " + shift.end}
+                        </strong>
+
+                        <small class="calendar-status status-${shift.status}">
+                            ${calendarStatusLabel(shift.status)}
+                        </small>
+                    ` : `
+                        <small>No shift recorded</small>
+                    `}
+                </span>
+
+                <span class="calendar-week-hours">
+                    ${shift ? formatHours(shift.paid) : "—"}
+                </span>
+
+                <span class="calendar-chevron">›</span>
+            </button>
+        `;
+    }
+
+    return `
+        <article class="report-card">
+            <h3>Weekly schedule</h3>
+            <p>${formatPeriod(start, end)}</p>
+
+            <div class="calendar-week-list">
+                ${rows}
+            </div>
+
+            <div class="calendar-week-summary">
+                <div>
+                    <small>Worked</small>
+                    <strong class="calendar-status status-worked">
+                        ${formatHours(worked)}
+                    </strong>
+                </div>
+
+                <div>
+                    <small>Rostered</small>
+                    <strong class="calendar-status status-rostered">
+                        ${formatHours(rostered)}
+                    </strong>
+                </div>
+
+                <div>
+                    <small>Total</small>
+                    <strong>${formatHours(worked + rostered)}</strong>
+                </div>
+            </div>
+        </article>
+    `;
 }
