@@ -14,6 +14,9 @@ function updateCurrentDate() {
 }
 
 function showScreen(screenId) {
+    if (screenId !== "timesheet" && calendarReturnAfterSave) {
+        resetShiftForm();
+    }
     if (screenId === "calendar") {
         renderCalendar();
     }
@@ -44,6 +47,10 @@ function showScreen(screenId) {
     });
 
     window.scrollTo(0, 0);
+
+    requestAnimationFrame(() => {
+        window.scrollTo(0, 0);
+    });
 }
 
 function initialiseApp() {
@@ -324,7 +331,15 @@ function enableShiftSaving() {
         try {
             saveShifts(shifts);
             renderShifts();
+            const returnToCalendar = calendarReturnAfterSave;
             resetShiftForm();
+
+            if (returnToCalendar) {
+                calendarSelectedDate = date;
+                calendarMonth = date.slice(0, 7);
+                showScreen("calendar");
+            }
+
             alert("Shift saved successfully.");
         } catch (error) {
             alert("Unable to save shift: " + error.message);
@@ -392,7 +407,7 @@ function editShift(date) {
         cancel.id = "cancel-edit";
         cancel.className = "secondary-button";
         cancel.textContent = "Cancel editing";
-        cancel.onclick = resetShiftForm;
+        cancel.onclick = cancelShiftForm;
 
         document.getElementById("save-shift").after(cancel);
     }
@@ -401,6 +416,7 @@ function editShift(date) {
 }
 
 function resetShiftForm() {
+    calendarReturnAfterSave = false;
     editingDate = null;
 
     document.getElementById("shift-date").disabled = false;
@@ -1748,6 +1764,7 @@ if ("serviceWorker" in navigator) {
 // Calendar
 // ========================================
 
+let calendarReturnAfterSave = false;
 let calendarSelectedDate = perthDate();
 let calendarMonth = calendarSelectedDate.slice(0, 7);
 
@@ -1899,6 +1916,8 @@ function renderCalendar() {
         ${renderCalendarWeek(shifts)}
     `;
 
+    bindCalendarShiftActions();
+
     document.getElementById("calendar-prev")
         .addEventListener("click", () =>
             moveCalendarMonth(-1));
@@ -1960,8 +1979,29 @@ function renderCalendarDetails(shifts) {
                 </div>
 
                 <p>Paid hours</p>
+
+                <div class="calendar-detail-actions">
+                    ${shift.status === "rostered" && date <= perthDate()
+                        ? `<button class="primary-button"
+                            id="calendar-confirm-shift">
+                            Confirm Worked
+                           </button>`
+                        : ""}
+
+                    <button class="secondary-button"
+                        id="calendar-edit-shift">
+                        Edit shift
+                    </button>
+                </div>
             ` : `
                 <p>No shift recorded</p>
+
+                <div class="calendar-detail-actions">
+                    <button class="primary-button"
+                        id="calendar-add-shift">
+                        + Add shift
+                    </button>
+                </div>
             `}
         </article>
     `;
@@ -2060,4 +2100,73 @@ function renderCalendarWeek(shifts) {
             </div>
         </article>
     `;
+}
+
+// Calendar shift management
+
+function cancelShiftForm() {
+    const returnToCalendar = calendarReturnAfterSave;
+
+    resetShiftForm();
+
+    if (returnToCalendar) {
+        showScreen("calendar");
+    }
+}
+
+function addShiftFromCalendar() {
+    resetShiftForm();
+
+    calendarReturnAfterSave = true;
+
+    document.getElementById("shift-date").value =
+        calendarSelectedDate;
+
+    const cancel = document.createElement("button");
+
+    cancel.id = "cancel-edit";
+    cancel.className = "secondary-button";
+    cancel.textContent = "Cancel";
+    cancel.onclick = cancelShiftForm;
+
+    document.getElementById("save-shift").after(cancel);
+
+    showScreen("timesheet");
+}
+
+function editShiftFromCalendar() {
+    resetShiftForm();
+
+    calendarReturnAfterSave = true;
+
+    editShift(calendarSelectedDate);
+}
+
+function confirmShiftFromCalendar() {
+    if (calendarSelectedDate > perthDate()) {
+        alert("You cannot confirm a future shift as worked.");
+        return;
+    }
+
+    if (!confirm("Confirm this shift as worked?")) {
+        return;
+    }
+
+    try {
+        confirmShift(calendarSelectedDate);
+        renderCalendar();
+    } catch (error) {
+        alert("Unable to confirm shift: " + error.message);
+    }
+}
+
+function bindCalendarShiftActions() {
+    document.getElementById("calendar-add-shift")
+        ?.addEventListener("click", addShiftFromCalendar);
+
+    document.getElementById("calendar-edit-shift")
+        ?.addEventListener("click", editShiftFromCalendar);
+
+    document.getElementById("calendar-confirm-shift")
+        ?.addEventListener("click", confirmShiftFromCalendar);
 }

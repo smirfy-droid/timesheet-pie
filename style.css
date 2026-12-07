@@ -735,3 +735,17 @@ input[type="time"] {
         color: #f87171;
     }
 }
+
+/* Calendar shift management buttons */
+
+.calendar-detail-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 16px;
+}
+
+.calendar-detail-actions button {
+    width: 100%;
+    min-height: 48px;
+}
