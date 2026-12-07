@@ -1779,6 +1779,10 @@ function renderCalendar() {
     const container =
         document.getElementById("calendar-content");
 
+    const shifts = new Map(
+        loadShifts().map(shift => [shift.date, shift])
+    );
+
     const today = perthDate();
     const first = calendarMonth + "-01";
     const firstDate = new Date(first + "T12:00:00Z");
@@ -1811,6 +1815,16 @@ function renderCalendar() {
         const day = Number(date.slice(8, 10));
 
         const classes = ["calendar-day"];
+        const shift = shifts.get(date);
+
+        const status = shift &&
+            ["worked", "rostered", "absent"].includes(shift.status)
+            ? shift.status
+            : "";
+
+        const markerClass = status
+            ? "marker-" + status
+            : "";
 
         if (date.slice(0, 7) !== calendarMonth) {
             classes.push("outside-month");
@@ -1827,10 +1841,10 @@ function renderCalendar() {
         cells += `
             <button class="${classes.join(" ")}"
                     data-calendar-date="${date}"
-                    aria-label="${reportFullDate(date)}"
+                    aria-label="${reportFullDate(date)}${status ? ", " + status : ""}"
                     aria-pressed="${date === calendarSelectedDate}">
                 <span>${day}</span>
-                <span class="calendar-marker"></span>
+                <span class="calendar-marker ${markerClass}"></span>
             </button>
         `;
     }
@@ -1862,6 +1876,21 @@ function renderCalendar() {
                 `).join("")}
 
                 ${cells}
+            </div>
+
+            <div class="calendar-legend">
+                <span>
+                    <i class="calendar-marker marker-worked"></i>
+                    Worked
+                </span>
+                <span>
+                    <i class="calendar-marker marker-rostered"></i>
+                    Rostered
+                </span>
+                <span>
+                    <i class="calendar-marker marker-absent"></i>
+                    Absent
+                </span>
             </div>
 
         </article>

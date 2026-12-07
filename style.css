@@ -542,3 +542,55 @@ input[type="time"] {
     border-radius: 5px;
     background: transparent;
 }
+
+/* Calendar shift status markers */
+
+.calendar-marker.marker-worked {
+    background: #16a34a;
+}
+
+.calendar-marker.marker-rostered {
+    background: #2563eb;
+}
+
+.calendar-marker.marker-absent {
+    background: #dc2626;
+}
+
+.calendar-legend {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-top: 18px;
+    padding-top: 14px;
+    border-top: 1px solid var(--border);
+}
+
+.calendar-legend > span {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    color: var(--muted);
+}
+
+.calendar-legend .calendar-marker {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+}
+
+@media (prefers-color-scheme: dark) {
+    .calendar-marker.marker-worked {
+        background: #4ade80;
+    }
+
+    .calendar-marker.marker-rostered {
+        background: #60a5fa;
+    }
+
+    .calendar-marker.marker-absent {
+        background: #f87171;
+    }
+}

@@ -1,6 +1,6 @@
 "use strict";
 
-const CACHE_NAME = "timesheet-pie-v7-dev";
+const CACHE_NAME = "timesheet-pie-v8-dev";
 
 const APP_FILES = [
     "./",
