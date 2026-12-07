@@ -1992,6 +1992,11 @@ function renderCalendarDetails(shifts) {
                         id="calendar-edit-shift">
                         Edit shift
                     </button>
+
+                    <button class="delete-button"
+                        id="calendar-delete-shift">
+                        Delete shift
+                    </button>
                 </div>
             ` : `
                 <p>No shift recorded</p>
@@ -2160,7 +2165,19 @@ function confirmShiftFromCalendar() {
     }
 }
 
+function deleteShiftFromCalendar() {
+    try {
+        deleteShift(calendarSelectedDate);
+        renderCalendar();
+    } catch (error) {
+        alert("Unable to delete shift: " + error.message);
+    }
+}
+
 function bindCalendarShiftActions() {
+    document.getElementById("calendar-delete-shift")
+        ?.addEventListener("click", deleteShiftFromCalendar);
+
     document.getElementById("calendar-add-shift")
         ?.addEventListener("click", addShiftFromCalendar);
 
