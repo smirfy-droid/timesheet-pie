@@ -1346,7 +1346,7 @@ function renderSettings() {
         </article>
 
         <p class="app-version">
-            🥧 Timesheet Pie · Version 1.1.1
+            🥧 Timesheet Pie · Version 1.1.2
         </p>
     `;
 
