@@ -1,71 +1,25 @@
-"use strict";
-
-const CACHE_NAME = "timesheet-pie-v12-dev";
-
-const APP_FILES = [
-    "./",
-    "./index.html",
-    "./style.css",
-    "./app.js",
-    "./manifest.json",
-    "./icons/icon-180.png",
-    "./icons/icon-192.png",
-    "./icons/icon-512.png"
-];
-
-self.addEventListener("install", event => {
-    event.waitUntil(
-        caches.open(CACHE_NAME)
-            .then(cache => cache.addAll(APP_FILES))
-            .then(() => self.skipWaiting())
-    );
-});
-
-self.addEventListener("activate", event => {
-    event.waitUntil(
-        caches.keys()
-            .then(keys => Promise.all(
-                keys
-                    .filter(key =>
-                        key.startsWith("timesheet-pie-") &&
-                        key !== CACHE_NAME
-                    )
-                    .map(key => caches.delete(key))
-            ))
-            .then(() => self.clients.claim())
-    );
-});
-
-self.addEventListener("fetch", event => {
-    if (event.request.method !== "GET") return;
-
-    const url = new URL(event.request.url);
-
-    if (url.origin !== self.location.origin) return;
-
-    event.respondWith((async () => {
-        const cache = await caches.open(CACHE_NAME);
-
-        if (event.request.mode === "navigate") {
-            const page = await cache.match("./index.html");
-
-            if (page) return page;
-        }
-
-        const cached = await cache.match(
-            event.request,
-            { ignoreSearch: true }
-        );
-
-        if (cached) return cached;
-
-        try {
-            return await fetch(event.request);
-        } catch {
-            return new Response(
-                "Resource unavailable offline.",
-                { status: 503 }
-            );
-        }
-    })());
-});
+[1mdiff --git a/app.js b/app.js[m
+[1mindex 9d58643..9ed43dd 100644[m
+[1m--- a/app.js[m
+[1m+++ b/app.js[m
+[36m@@ -1346,7 +1346,7 @@[m [mfunction renderSettings() {[m
+         </article>[m
+ [m
+         <p class="app-version">[m
+[31m-            🥧 Timesheet Pie · Version 1.0.2[m
+[32m+[m[32m            🥧 Timesheet Pie · Version 1.1.0[m
+         </p>[m
+     `;[m
+ [m
+[1mdiff --git a/sw.js b/sw.js[m
+[1mindex 5868a66..fee50fd 100644[m
+[1m--- a/sw.js[m
+[1m+++ b/sw.js[m
+[36m@@ -1,6 +1,6 @@[m
+ "use strict";[m
+ [m
+[31m-const CACHE_NAME = "timesheet-pie-v12-dev";[m
+[32m+[m[32mconst CACHE_NAME = "timesheet-pie-v1.1.0";[m
+ [m
+ const APP_FILES = [[m
+     "./",[m
