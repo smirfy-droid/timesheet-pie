@@ -425,3 +425,28 @@ input[type="time"] {
     min-width: 0;
     max-width: 100%;
 }
+
+/* Improved iOS native date and time control sizing */
+#shift-form input[type="date"],
+#shift-form input[type="time"] {
+    -webkit-appearance: none;
+    appearance: none;
+    display: block;
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    min-height: 48px;
+    margin: 0;
+    text-align: left;
+}
+
+#shift-form input::-webkit-date-and-time-value {
+    text-align: left;
+    margin: 0;
+    min-height: 1.2em;
+}
+
+#shift-form input::-webkit-datetime-edit {
+    padding: 0;
+}
